@@ -1,0 +1,9 @@
+# Uncompressed raw data, regenerated from the committed .gz
+data/raw/DOHMH_New_York_City_Restaurant_Inspection_Results_20261206.csv
+
+# Excel lock file (temporary, created when workbook is open)
+~$*.xlsx
+
+# OS clutter
+.DS_Store
+Thumbs.db
