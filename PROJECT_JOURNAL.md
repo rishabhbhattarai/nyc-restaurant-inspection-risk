@@ -4,21 +4,21 @@
 
 Phase: 0 complete, ready to begin Phase 1.
 
-NEXT_ACTION: T1.1a. After import, record maximum RECORD DATE and maximum INSPECTION DATE in the snapshot reference. Then run T1.1b, connecting Power Query to the committed local snapshot at `data/raw/DOHMH_New_York_City_Restaurant_Inspection_Results_20261206.csv.gz`.
+NEXT_ACTION: T1.3. Confirm record grain by inspecting sample CAMIS with multiple violations in one inspection. Then close Phase 1 and commit.
 
 ---
 
 ## Snapshot reference
 
-Pull date: 2026-12-06
+**Pull date:** 2026-12-06
 
-Maximum RECORD DATE observed: [record after T1.1]
+**Maximum RECORD DATE observed:** 2026-12-04
 
-Maximum INSPECTION DATE observed: [record after T1.1]
+**Maximum INSPECTION DATE observed:** 2026-12-02
 
-Source endpoint: data.cityofnewyork.us, dataset 43nn-pn8j
+**Source endpoint:** data.cityofnewyork.us, dataset 43nn-pn8j
 
-Snapshot file: `data/raw/DOHMH_New_York_City_Restaurant_Inspection_Results_20261206.csv.gz`
+**Snapshot file:** `data/raw/DOHMH_New_York_City_Restaurant_Inspection_Results_20261206.csv.gz`
 
 ---
 
@@ -39,6 +39,18 @@ Snapshot file: `data/raw/DOHMH_New_York_City_Restaurant_Inspection_Results_20261
 - Compressed the raw CSV to gzip. Result: 29.2 MB.
 - Set up git repository structure: `data/raw/`, `docs/`, `.gitignore`.
 - Committed plan, data snapshot, data dictionary and DOHMH guidance document.
+
+### 2026-12-12
+
+- Imported the snapshot into Power Query. Extracted the `.gz` to CSV via 7-Zip, then loaded through Data → Get Data → From Text/CSV.
+- Confirmed 294,754 rows and 27 columns. Nine columns beyond the documented 18 are Socrata geographic enrichment (Location, Latitude, Longitude, Community Board, Council District, Census Tract, BIN, BBL, NTA). Not used in the analysis.
+- Profile A (inspection types): gradable strings match DOHMH documentation exactly. `Cycle Inspection / Initial Inspection` = 157,894 rows at violation grain.
+- Profile B (actions): three gradable strings match DOHMH documentation exactly.
+- Profile C1: 31,526 distinct CAMIS.
+- Profile C2: inspection dates range 2007-08-10 to 2026-12-02. Year distribution shows 96.4% of records in 2023-2026 and a 0.6% pre-2023 tail. COVID pause window (2020-2021) overlaps 306 rows, 0.1% of the dataset.
+- Profile C3: all 4,150 blank-`INSPECTION TYPE` rows are dated 1900-01-01. Confirmed as pre-inspection permit records.
+- Profile C4: SCORE null = 17,540 (5.95%), SCORE zero = 2,495 (0.85%) across the full dataset. Initial-only rates to be confirmed in Phase 2.
+- Profile C5: GRADE distribution across all rows: blank 150,208; A 97,842; B 17,767; C 12,602; N 10,290; Z 5,367; P 678. The 51% blank rate empirically confirms D-06: most initial inspections do not produce a grade.
 
 ---
 
@@ -110,22 +122,28 @@ Compress the raw CSV with gzip rather than using Git LFS or a GitHub Release ass
 
 **Reasoning:** Git LFS on a free personal account provides limited bandwidth, and each clone consumes it. A Release asset stays in the repo's release page but is not part of the repository, so a reviewer who clones does not automatically get the data. A committed `.gz` file is small (29.2 MB), stays in the repository, and decompresses cleanly in Power Query.
 
+### D-12
+
+Pre-permit (Operational) inspections are excluded from the analysis.
+
+**Reasoning:** DOHMH classifies them as gradable, and they appear in the dataset with the same score and grade mechanics as Cycle Initial Inspections. However, they occur before a restaurant enters the regular inspection cycle, at a different point in its lifecycle. Including them would confound the analysis: a pre-permit operational inspection reflects a recently opened establishment that may still be in setup, not a running restaurant approaching its first annual cycle inspection. The business question is about the first Cycle Inspection, so the scope is restricted to it.
+
 ---
 
 ## Pending verification
 
-V-01. Actual row count and distinct CAMIS count in the current export.
+V-01. Resolved 2026-12-12. 294,754 rows; 31,526 distinct CAMIS.
 
-V-02. Exact INSPECTION TYPE strings in the data match DOHMH documentation.
+V-02. Resolved 2026-12-12. Inspection type strings match DOHMH documentation exactly. Four gradable types present: Cycle Inspection / Initial Inspection (157,894); Cycle Inspection / Re-inspection (56,600); Pre-permit (Operational) / Initial Inspection (39,755); Pre-permit (Operational) / Re-inspection (10,269).
 
-V-03. Exact ACTION strings in the data match DOHMH documentation.
+V-03. Resolved 2026-12-12. Action strings match DOHMH documentation exactly. Three gradable values present: Violations were cited (273,923); Establishment Closed by DOHMH (10,924); No violations were recorded (2,957). Two non-gradable lifecycle values present: re-opened (1,580); re-closed (1,220).
 
-V-04. Minimum and maximum INSPECTION DATE, to confirm whether the COVID pause (March 2020 to July 2021) overlaps the analysis window.
+V-04. Resolved 2026-12-12. Inspection dates range 2007-08-10 to 2026-12-02. Year distribution shows 96.4% of records in 2023-2026 and a 0.6% pre-2023 tail. COVID pause window (2020-2021) overlaps 306 rows, 0.1%. Negligible; no filter applied.
 
-V-05. Share of violations accounted for by top-N codes.
+V-05. Pending. Resolved in Phase 3 (T4.1).
 
-V-06. SCORE null rate on initial inspections, and how N, Z and P grades behave in the data.
+V-06. Resolved in aggregate 2026-12-12. SCORE null 17,540 (5.95%); SCORE zero 2,495 (0.85%) across the full dataset. GRADE blank 150,208 (51%). Initial-only rates to be confirmed in Phase 2 after the type and action filters are applied.
 
-V-07. Row count from the imported gzip snapshot matches the row count of the raw CSV export, confirming decompression integrity.
+V-07. Resolved 2026-12-12. CSV extracted from the gzip snapshot loaded into Power Query with 294,754 rows, matching the extraction count. Decompression integrity confirmed.
 
 ---
