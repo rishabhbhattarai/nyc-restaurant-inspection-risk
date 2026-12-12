@@ -1,4 +1,4 @@
-# PROJECT PLAN — The 14-Point Cliff: What Drives NYC Restaurant Inspection Grades, and How Operators Can Prepare
+ # PROJECT PLAN — The 14-Point Cliff: What Drives NYC Restaurant Inspection Grades, and How Operators Can Prepare
 
 ## 1. Project background and business context
 
@@ -183,7 +183,7 @@ The workbook is a validated descriptive analysis and a proposed decision-support
 
 - T2.1 Apply the full DOHMH gradable-inspection criteria: INSPECTION TYPE in (Cycle Inspection / Initial Inspection, Cycle Inspection / Re-inspection, Pre-permit (Operational) / Initial Inspection, Pre-permit (Operational) / Re-inspection), ACTION in the three documented values, INSPECTION DATE on or after July 27, 2010. Restrict to Cycle Initial Inspection for this project.
 - T2.2 Confirm 1/1/1900 records are excluded by the date criterion. Document the count.
-- T2.3 Build one-row-per-inspection layer (deduplicate on CAMIS and INSPECTION DATE) with score, cuisine, borough, and inspection metadata. Grade is retained for reference only.
+- T2.3 Build one-row-per-inspection layer, deduplicating on CAMIS + INSPECTION DATE + INSPECTION TYPE. Within the Cycle Initial filter, INSPECTION TYPE is constant, so this is functionally equivalent to CAMIS + INSPECTION DATE, but the explicit key documents the inspection grain and prevents accidental cross-type deduplication if the filter ever changes. Score, cuisine, borough, and inspection metadata are retained. Grade is retained for reference only.
 - T2.4 Preserve violation detail as a parallel layer for code-level analysis. Exclude codes 15 to 22 from this layer for point ranking; keep them in a separate administrative table.
 - T2.5 Data-quality checks: SCORE/GRADE consistency, missing cuisine, borough/ZIP mismatches, null SCORE rate. Document accepted and rejected records with counts.
 - T2.6 Output clean tables to the workbook data model.
@@ -310,5 +310,6 @@ The project is complete when all of the following are true. Each item maps to th
 
 - Initial plan drafted.
 - Revised after plan review. Added data dictionary and committed snapshot references to Section 6. Clarified Business Understanding outputs in Section 7. Added ranking-criterion candidates to Q2 and a sample-size threshold note to T3.4. Added S7 and Section 14 completion checklist. Section numbering shifted.
+- T2.3 deduplication key clarified to include INSPECTION TYPE, following the T1.3 grain check. The prior wording was not wrong within the filtered data, but was semantically incomplete.
 
 ---

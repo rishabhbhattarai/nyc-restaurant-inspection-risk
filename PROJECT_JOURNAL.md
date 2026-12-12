@@ -2,9 +2,9 @@
 
 ## STATUS
 
-Phase: 0 complete, ready to begin Phase 1.
+Phase: 1 complete, ready to begin Phase 2.
 
-NEXT_ACTION: T1.3. Confirm record grain by inspecting sample CAMIS with multiple violations in one inspection. Then close Phase 1 and commit.
+NEXT_ACTION: Begin Phase 2, T2.1. Apply the full DOHMH gradable-inspection filter and restrict to Cycle Inspection / Initial Inspection. Verify the resulting row count against the raw 157,894 figure from Profile A.
 
 ---
 
@@ -51,6 +51,12 @@ NEXT_ACTION: T1.3. Confirm record grain by inspecting sample CAMIS with multiple
 - Profile C3: all 4,150 blank-`INSPECTION TYPE` rows are dated 1900-01-01. Confirmed as pre-inspection permit records.
 - Profile C4: SCORE null = 17,540 (5.95%), SCORE zero = 2,495 (0.85%) across the full dataset. Initial-only rates to be confirmed in Phase 2.
 - Profile C5: GRADE distribution across all rows: blank 150,208; A 97,842; B 17,767; C 12,602; N 10,290; Z 5,367; P 678. The 51% blank rate empirically confirms D-06: most initial inspections do not produce a grade.
+
+### 2026-12-12 (continued)
+
+- T1.3 grain check. Sampled CAMIS 50048350 on 2026-09-18 (27 violation rows). Finding: the same CAMIS and INSPECTION DATE can carry multiple INSPECTION TYPE values (Administrative Miscellaneous, Inter-Agency Task Force, Smoke-Free Air Act). SCORE varies by inspection type on the same date. Grain is therefore per-violation within an inspection, where an inspection is identified by CAMIS + INSPECTION DATE + INSPECTION TYPE. This finding is reflected in the T2.3 update.
+- T1.3 clean-inspection check. Filtered ACTION to "No violations were recorded" (2,957 rows). 2,766 are single-row inspections with blank VIOLATION CODE, matching DOHMH documentation. 191 rows have non-blank codes, all in the 15-22, 19-xx, or 28-xx administrative range, and all carry zero points. These are interpreted as same-day special-program co-occurrences where the ACTION reflects a different inspection on the same date. They are excluded by the Cycle Initial filter and do not affect the analysis.
+- Phase 1 complete. All verification items resolved except V-05 (Phase 3).
 
 ---
 
@@ -127,6 +133,18 @@ Compress the raw CSV with gzip rather than using Git LFS or a GitHub Release ass
 Pre-permit (Operational) inspections are excluded from the analysis.
 
 **Reasoning:** DOHMH classifies them as gradable, and they appear in the dataset with the same score and grade mechanics as Cycle Initial Inspections. However, they occur before a restaurant enters the regular inspection cycle, at a different point in its lifecycle. Including them would confound the analysis: a pre-permit operational inspection reflects a recently opened establishment that may still be in setup, not a running restaurant approaching its first annual cycle inspection. The business question is about the first Cycle Inspection, so the scope is restricted to it.
+
+### D-13
+
+The snapshot's maximum RECORD DATE (2026-12-04) lags the pull date (2026-12-06) by two days.
+
+**Reasoning:** the dataset is a daily export, and the most recent record predates the pull by a small margin. The lag is an artefact of the export schedule, not an error. The snapshot reference records both dates so the exact state of the data at pull time is unambiguous.
+
+### D-14
+
+Deduplication to the inspection grain uses CAMIS + INSPECTION DATE + INSPECTION TYPE, not CAMIS + INSPECTION DATE alone.
+
+**Reasoning:** T1.3 confirmed that the same restaurant can have multiple inspection types on the same date, each with its own score and its own violation rows. Within the Cycle Initial filter, INSPECTION TYPE is constant, so CAMIS + INSPECTION DATE would functionally suffice, but including INSPECTION TYPE in the key documents the true inspection grain and protects against accidental cross-type deduplication if the filter is later changed.
 
 ---
 
