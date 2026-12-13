@@ -2,9 +2,9 @@
 
 ## STATUS
 
-Phase: 1 complete, ready to begin Phase 2.
+Phase: 2 complete, ready to begin Phase 3.
 
-NEXT_ACTION: T2.3. Build the inspection-level and violation-level layers from `CycleInitial_Inspections`, deduplicating on CAMIS + INSPECTION DATE + INSPECTION TYPE.
+NEXT_ACTION: Begin Phase 3, T3.1. Record the score distribution from T2.3 and build the Q1 analysis view.
 
 ---
 
@@ -63,6 +63,17 @@ NEXT_ACTION: T2.3. Build the inspection-level and violation-level layers from `C
 - T2.1 complete. `Gradable_Inspections` = 264,491 rows; `CycleInitial_Inspections` = 157,872 rows. The 22 row reduction from the Profile A Cycle Initial count (157,894) is fully accounted for by the date filter, not the action filter.
 - T2.2 complete. The 22 excluded Cycle Initial records are all pre-2010 (dates 2007-08-10, 2007-08-28, 2009-05-28), all with action "Violations were cited", all predating the letter grading program start (2010-07-27). These records use the pre-2010 violation code taxonomy and do not carry grades, confirming that the DOHMH date criterion correctly excludes them. The 4,150 pre-inspection (1/1/1900) records are excluded by the type filter, as documented in Phase 1.
 - Minimum inspection date in `CycleInitial_Inspections` is 2014-03-06.
+- T2.3 complete. Two analysis layers built from `CycleInitial_Inspections`:
+  - `Inspections_CycleInitial`: 46,816 unique inspections, deduplicated on CAMIS + INSPECTION DATE + INSPECTION TYPE. Columns: CAMIS, DBA, BORO, CUISINE DESCRIPTION, INSPECTION DATE, ACTION, SCORE, GRADE, INSPECTION TYPE.
+  - `Violations_CycleInitial`: 157,560 violation rows, filtered to the two violation-citing actions.
+  - Action breakdown in the deduped layer: 45,892 "Violations were cited"; 612 "Establishment Closed by DOHMH"; 312 "No violations were recorded". Totals to 46,816.
+  - Score band distribution (Q1): 0 = 372 (0.8%); 1-13 = 27,862 (59.5%); 14-27 = 10,249 (21.9%); 28+ = 8,333 (17.8%). Approximately 40% of Cycle Initial Inspections score 14 or higher, confirming the business framing around the 14-point threshold.
+  - No null SCOREs remain in the deduped layer. Nulls in the full dataset were concentrated in non-gradable inspection types.
+- T2.5 complete. Three data quality profiles:
+  - Cuisine: no nulls. Top 22 cuisines (≥500 inspections) cover 84.2% of the data. 44 cuisines have under 100 inspections (1,597 rows total, 3.4%). Smallest entries are data artefacts (e.g. "Chimichurri" 1, "Haute Cuisine" 1, "Not Listed/Not Applicable" 12).
+  - Borough: Manhattan 17,700; Brooklyn 12,047; Queens 10,833; Bronx 4,514; Staten Island 1,682; "0" 40 (0.09%). Totals to 46,816.
+  - Score/GRADE consistency: 97.0% of 1-13 scores carry Grade A; 97.6% of 14+ scores carry blank grade. The 2-3% anomaly rate matches DOHMH's documented inconsistency. This empirically confirms D-06 and provides the README evidence that GRADE cannot be the outcome variable for initial inspections.
+- T2.6 complete. `Inspections_CycleInitial` and `Violations_CycleInitial` loaded to the workbook Data Model for Phase 3 PivotTable use.
 
 ---
 
@@ -157,6 +168,18 @@ Deduplication to the inspection grain uses CAMIS + INSPECTION DATE + INSPECTION 
 The 22 pre-2010-07-27 Cycle Initial records are excluded by the date filter, not retained with a flag.
 
 **Reasoning:** DOHMH's gradable-inspection definition explicitly sets INSPECTION DATE on or after July 27, 2010, because the letter grading program began on that date. The excluded records use a different violation code taxonomy (old three-character codes with shorter descriptions), carry no grades, and are not comparable to post-2010 inspections. Retaining them would require a special-casing rule with no analytical benefit.
+
+### D-16
+
+Cuisine segmentation uses a minimum sample-size threshold of 200 inspections per cuisine.
+
+**Reasoning:** 34 cuisines meet this threshold, covering 93.2% of inspections. A threshold of 500 would exclude meaningful segments (Indian, Mediterranean, Middle Eastern, Thai) unnecessarily; a threshold of 100 would include cuisines with unstable rates. Cuisines under 200 are grouped into "Other cuisines (n < 200)" and flagged as such in any segmentation output.
+
+### D-17
+
+Q2 violation ranking uses frequency × average point contribution as the primary criterion, with lift (frequency in 14+ inspections divided by frequency in 1-13 inspections) presented as a secondary discriminator column.
+
+**Reasoning:** frequency alone elevates ubiquitous minor codes; share-of-14+ alone cannot distinguish codes with high discriminating power from codes that simply appear everywhere. Total point contribution measures where the harm concentrates. The lift column distinguishes discriminating signals from background noise, which is the operator's actionable view.
 
 ---
 
