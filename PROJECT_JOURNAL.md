@@ -4,7 +4,7 @@
 
 Phase: 1 complete, ready to begin Phase 2.
 
-NEXT_ACTION: Begin Phase 2, T2.1. Apply the full DOHMH gradable-inspection filter and restrict to Cycle Inspection / Initial Inspection. Verify the resulting row count against the raw 157,894 figure from Profile A.
+NEXT_ACTION: T2.3. Build the inspection-level and violation-level layers from `CycleInitial_Inspections`, deduplicating on CAMIS + INSPECTION DATE + INSPECTION TYPE.
 
 ---
 
@@ -57,6 +57,12 @@ NEXT_ACTION: Begin Phase 2, T2.1. Apply the full DOHMH gradable-inspection filte
 - T1.3 grain check. Sampled CAMIS 50048350 on 2026-09-18 (27 violation rows). Finding: the same CAMIS and INSPECTION DATE can carry multiple INSPECTION TYPE values (Administrative Miscellaneous, Inter-Agency Task Force, Smoke-Free Air Act). SCORE varies by inspection type on the same date. Grain is therefore per-violation within an inspection, where an inspection is identified by CAMIS + INSPECTION DATE + INSPECTION TYPE. This finding is reflected in the T2.3 update.
 - T1.3 clean-inspection check. Filtered ACTION to "No violations were recorded" (2,957 rows). 2,766 are single-row inspections with blank VIOLATION CODE, matching DOHMH documentation. 191 rows have non-blank codes, all in the 15-22, 19-xx, or 28-xx administrative range, and all carry zero points. These are interpreted as same-day special-program co-occurrences where the ACTION reflects a different inspection on the same date. They are excluded by the Cycle Initial filter and do not affect the analysis.
 - Phase 1 complete. All verification items resolved except V-05 (Phase 3).
+
+### 2026-12-13
+
+- T2.1 complete. `Gradable_Inspections` = 264,491 rows; `CycleInitial_Inspections` = 157,872 rows. The 22 row reduction from the Profile A Cycle Initial count (157,894) is fully accounted for by the date filter, not the action filter.
+- T2.2 complete. The 22 excluded Cycle Initial records are all pre-2010 (dates 2007-08-10, 2007-08-28, 2009-05-28), all with action "Violations were cited", all predating the letter grading program start (2010-07-27). These records use the pre-2010 violation code taxonomy and do not carry grades, confirming that the DOHMH date criterion correctly excludes them. The 4,150 pre-inspection (1/1/1900) records are excluded by the type filter, as documented in Phase 1.
+- Minimum inspection date in `CycleInitial_Inspections` is 2014-03-06.
 
 ---
 
@@ -145,6 +151,12 @@ The snapshot's maximum RECORD DATE (2026-12-04) lags the pull date (2026-12-06) 
 Deduplication to the inspection grain uses CAMIS + INSPECTION DATE + INSPECTION TYPE, not CAMIS + INSPECTION DATE alone.
 
 **Reasoning:** T1.3 confirmed that the same restaurant can have multiple inspection types on the same date, each with its own score and its own violation rows. Within the Cycle Initial filter, INSPECTION TYPE is constant, so CAMIS + INSPECTION DATE would functionally suffice, but including INSPECTION TYPE in the key documents the true inspection grain and protects against accidental cross-type deduplication if the filter is later changed.
+
+### D-15
+
+The 22 pre-2010-07-27 Cycle Initial records are excluded by the date filter, not retained with a flag.
+
+**Reasoning:** DOHMH's gradable-inspection definition explicitly sets INSPECTION DATE on or after July 27, 2010, because the letter grading program began on that date. The excluded records use a different violation code taxonomy (old three-character codes with shorter descriptions), carry no grades, and are not comparable to post-2010 inspections. Retaining them would require a special-casing rule with no analytical benefit.
 
 ---
 
