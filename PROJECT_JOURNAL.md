@@ -4,7 +4,7 @@
 
 Phase: 2 complete, ready to begin Phase 3.
 
-NEXT_ACTION: T4.1. Concentration curve: cumulative share of total score association by ranked code.
+NEXT_ACTION: T4.2. Frequency-versus-severity matrix to identify low-frequency high-severity codes (Q6).
 
 ---
 
@@ -95,6 +95,15 @@ NEXT_ACTION: T4.1. Concentration curve: cumulative share of total score associat
 - Cuisine critical share ranges from 46.3% (Hamburgers) to 60.8% (Thai), a 14.5 pp spread. Borough critical share ranges from 54.8% (Bronx) to 60.2% (Staten Island), a 5.4 pp spread.
 - Notable divergence: Coffee/Tea has a low 14+ rate (28.0%) but a middle critical share (54.0%). Donuts (17.8% / 50.0%) and Salads (22.5% / 50.5%) show the same pattern. Cuisines in this group have critical citations without accumulating to failure. Plausible explanation: critical citation mix concentrated in lower-point critical codes. Cannot confirm without condition-level point schedule (D-17). Worth noting in README.
 - Borough story is mixed. Staten Island has the highest 14+ rate and critical share but is a small sample (n=1,682). Bronx has the lowest critical share but second-highest 14+ rate. Manhattan has the lowest 14+ rate but middle critical share. No clean borough narrative, which supports focusing operator guidance on cuisine rather than location.
+- T4.1 complete. Concentration curve built on `Q2_ViolationRanking` (68 rows after the 09A split from T3.3). TotalRankingScore = 928,446.34. Cumulative share of total score association:
+  - Top 5 codes: 48%
+  - Top 10: 71%
+  - Top 15: 83%
+  - Top 20: 91%
+  - Top 30: 97%
+  - Top 50: 100%
+- The curve shows strong Pareto concentration. The top 10 codes account for 71% of the total, top 20 for 91%. This supports a focused operator checklist of roughly 15-20 codes rather than a comprehensive list. Q5 answered: risk association is highly concentrated.
+- Chart built as scatter (X = rank, Y = cumulative share) on Q5 Concentration sheet.
 
 ---
 
