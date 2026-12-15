@@ -4,7 +4,7 @@
 
 Phase: 2 complete, ready to begin Phase 3.
 
-NEXT_ACTION: T3.3. Critical-flag comparison between 0-13 and 14+ inspections, and identification of critical codes disproportionately present in 14+.
+NEXT_ACTION: T3.4. Cuisine and borough segmentation with n>=200 inspection threshold (Q4).
 
 ---
 
@@ -84,6 +84,12 @@ NEXT_ACTION: T3.3. Critical-flag comparison between 0-13 and 14+ inspections, an
 - `Q2_AdminSummary` resolves V-08. Administrative codes present in Cycle Initial Inspections are 28-xx only: 28-06 (1,037 citations), 28-05 (278), 28-07 (11). The DOHMH "codes 15 to 22" range is absent from this population, concentrated in excluded inspection types (Smoke-Free Air Act, plastic straws, healthy-eating posting). D-18 recorded.
 - `Q2_ViolationRanking` filtered to exclude hyphenated NN-NN codes and blank codes (D-19). Row count 67. `22F` (1 occurrence, ranking score 0) retained as an ambiguous old-format code, to be noted in README.
 - D-18, D-19, V-08 added to journal.
+- T3.3 complete. CRITICAL FLAG added to `Q2_CodeStats` grouping. Row count changed from 67 to 68 because code 09A appears in the data with both Critical and Not Critical flags (09A Critical: 179 citations; 09A Not Critical: 368). This is a data quality observation; 09A is a minor code and the split does not affect the top 15 ranking.
+- Critical share by band (`Violations_CycleInitial`, n=157,560):
+  - 0-13: 27,251 critical (44.8%), 33,503 not critical (55.2%)
+  - 14+: 60,650 critical (62.7%), 36,154 not critical (37.3%)
+  - Critical violations are 17.9 percentage points more prevalent in 14+ inspections. Q3 answered at aggregate level.
+- Top critical codes by LiftRatio (CountAll >= 30): 05F 281.1; 04F 49.1; 05A 36.0; 05H 27.8; 06G 15.6; 05E 12.6; 05C 9.1; 03B 8.7; 03A 8.1; 04M 8.0. The 05x family (plumbing and sewage) dominates the top of the discrimination ranking. 05F appears in only 2 citations in the 1-13 band against 375 in 14+.
 
 ---
 
@@ -202,6 +208,12 @@ The administrative code boundary in Cycle Initial Inspections is 28-xx, not the 
 Q2_ViolationRanking is filtered to exclude hyphenated (NN-NN) codes and blank-code rows.
 
 **Reasoning:** the plan's separation of administrative codes requires the ranking to contain only scored codes. The hyphenated format is the empirical marker of the admin category in this population. 22F remains in the ranking (single occurrence, ranking score 0, no effect) as an ambiguous old-format code; its status is noted in the README.
+
+### D-20
+
+In the T6.1 operator checklist, critical codes with Count1to13 < 10 are presented as "smoking gun" codes rather than with a raw LiftRatio.
+
+**Reasoning:** LiftRatio for such codes is arithmetically valid but driven by tiny denominators. 05F appears in 2 citations in the 1-13 band and 375 in 14+, giving a LiftRatio of 281.1. Presenting the raw number gives false precision. The substantive signal, that the code is essentially absent from passing inspections, is what matters operationally. The checklist will present these codes as "appears almost exclusively in 14+ inspections" rather than a numeric lift ratio.
 
 ---
 
