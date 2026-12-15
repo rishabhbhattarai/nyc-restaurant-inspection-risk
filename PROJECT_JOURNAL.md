@@ -4,7 +4,7 @@
 
 Phase: 2 complete, ready to begin Phase 3.
 
-NEXT_ACTION: Begin Phase 3, T3.1. Record the score distribution from T2.3 and build the Q1 analysis view.
+NEXT_ACTION: T3.3. Critical-flag comparison between 0-13 and 14+ inspections, and identification of critical codes disproportionately present in 14+.
 
 ---
 
@@ -74,6 +74,16 @@ NEXT_ACTION: Begin Phase 3, T3.1. Record the score distribution from T2.3 and bu
   - Borough: Manhattan 17,700; Brooklyn 12,047; Queens 10,833; Bronx 4,514; Staten Island 1,682; "0" 40 (0.09%). Totals to 46,816.
   - Score/GRADE consistency: 97.0% of 1-13 scores carry Grade A; 97.6% of 14+ scores carry blank grade. The 2-3% anomaly rate matches DOHMH's documented inconsistency. This empirically confirms D-06 and provides the README evidence that GRADE cannot be the outcome variable for initial inspections.
 - T2.6 complete. `Inspections_CycleInitial` and `Violations_CycleInitial` loaded to the workbook Data Model for Phase 3 PivotTable use.
+
+### 2026-12-15
+
+- T2.4 structural layer complete. `Violations_CycleInitial` (157,560 rows) exists with full violation detail for code-level analysis. Administrative code exclusion is handled by the filter in `Q2_ViolationRanking` (D-19) rather than by a separate step in the base layer, so the base retains all violations for flexibility.
+- T3.1 complete. `ScoreBand` derived column added to both `Inspections_CycleInitial` and `Violations_CycleInitial`. Data Model refreshed. Q1 PivotTable built on the `Q1 Score Distribution` sheet: 0 (372, 0.8%); 1-13 (27,862, 59.3%); 14-27 (10,249, 21.9%); 28+ (8,333, 18.0%). Grand total 46,816. Approximately 40% of Cycle Initial Inspections score 14 or higher, confirming the business framing around the 14-point threshold.
+- T3.2 complete. `Q2_ViolationRanking` built with frequency x mean score lift as primary criterion (D-17) and lift ratio as secondary discriminator. `Q2_Totals`: TotalInspections=46,816; Total14Plus=18,582; Total1to13=27,862; TotalSumSCORE=818,037.
+- Top 10 codes by RankingScore: 08A 147,545; 02G 102,506; 02B 70,883; 04L 68,916; 06C 57,480; 04N 51,263; 05D 46,824; 04A 40,084; 04H 38,213; 06D 36,614. Score lift for 08A is 14.1 (inspections citing 08A average 14.1 points higher than inspections not citing it); lift ratio 4.3 (08A appears 4.3x more proportionally in 14+ than in 1-13). RankingScore is frequency x score lift, an associative measure, not a causal contribution; the README must state this.
+- `Q2_AdminSummary` resolves V-08. Administrative codes present in Cycle Initial Inspections are 28-xx only: 28-06 (1,037 citations), 28-05 (278), 28-07 (11). The DOHMH "codes 15 to 22" range is absent from this population, concentrated in excluded inspection types (Smoke-Free Air Act, plastic straws, healthy-eating posting). D-18 recorded.
+- `Q2_ViolationRanking` filtered to exclude hyphenated NN-NN codes and blank codes (D-19). Row count 67. `22F` (1 occurrence, ranking score 0) retained as an ambiguous old-format code, to be noted in README.
+- D-18, D-19, V-08 added to journal.
 
 ---
 
@@ -177,9 +187,21 @@ Cuisine segmentation uses a minimum sample-size threshold of 200 inspections per
 
 ### D-17
 
-Q2 violation ranking uses frequency × average point contribution as the primary criterion, with lift (frequency in 14+ inspections divided by frequency in 1-13 inspections) presented as a secondary discriminator column.
+Q2 violation ranking uses frequency × average score lift as the primary criterion.
 
-**Reasoning:** frequency alone elevates ubiquitous minor codes; share-of-14+ alone cannot distinguish codes with high discriminating power from codes that simply appear everywhere. Total point contribution measures where the harm concentrates. The lift column distinguishes discriminating signals from background noise, which is the operator's actionable view.
+**Reasoning:** the DOHMH point schedule assigns points per violation based on condition level (I-V), but the dataset does not record the condition level for each citation. Exact point contribution per violation is therefore not computable. Frequency × score lift (the difference between the average inspection score when the code is present and when it is absent) measures total association with higher scores using data that is available. Lift (relative frequency in 14+ vs 1-13 inspections) is presented as a secondary discriminator. The limitation that this is associative, not causal, is stated in the README.
+
+### D-18
+
+The administrative code boundary in Cycle Initial Inspections is 28-xx, not the DOHMH "codes 15 to 22" range.
+
+**Reasoning:** Q2_AdminSummary shows Cycle Initial Inspections cite only 28-xx administrative codes. The 15-22 codes documented in DOHMH guidance do not appear in this population because they are concentrated in inspection types excluded from this analysis (Smoke-Free Air Act, plastic straws, healthy-eating posting). The DOHMH range is not incorrect, but it is not applicable here. The empirical boundary within the Cycle Initial analysis is 28-xx, and those codes are excluded from the ranking per the plan.
+
+### D-19
+
+Q2_ViolationRanking is filtered to exclude hyphenated (NN-NN) codes and blank-code rows.
+
+**Reasoning:** the plan's separation of administrative codes requires the ranking to contain only scored codes. The hyphenated format is the empirical marker of the admin category in this population. 22F remains in the ranking (single occurrence, ranking score 0, no effect) as an ambiguous old-format code; its status is noted in the README.
 
 ---
 
@@ -198,5 +220,7 @@ V-05. Pending. Resolved in Phase 3 (T4.1).
 V-06. Resolved in aggregate 2026-12-12. SCORE null 17,540 (5.95%); SCORE zero 2,495 (0.85%) across the full dataset. GRADE blank 150,208 (51%). Initial-only rates to be confirmed in Phase 2 after the type and action filters are applied.
 
 V-07. Resolved 2026-12-12. CSV extracted from the gzip snapshot loaded into Power Query with 294,754 rows, matching the extraction count. Decompression integrity confirmed.
+
+V-08. Resolved 2026-12-15. Administrative code boundary determined empirically. The DOHMH "codes 15 to 22" range is absent from Cycle Initial Inspections; only 28-xx codes appear (28-06: 1,037 citations; 28-05: 278; 28-07: 11). Codes 22F (1) and blank (2) are also present but negligible. The 15-22 codes appear predominantly in inspection types excluded from this analysis (Smoke-Free Air Act, plastic straws, healthy-eating posting). Administrative NN-NN codes and blank codes are excluded from Q2_ViolationRanking; 28-xx codes are reported in Q2_AdminSummary.
 
 ---
