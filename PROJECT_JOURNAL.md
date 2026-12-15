@@ -4,7 +4,7 @@
 
 Phase: 2 complete, ready to begin Phase 3.
 
-NEXT_ACTION: T3.4. Cuisine and borough segmentation with n>=200 inspection threshold (Q4).
+NEXT_ACTION: T4.1. Concentration curve: cumulative share of total score association by ranked code.
 
 ---
 
@@ -90,6 +90,11 @@ NEXT_ACTION: T3.4. Cuisine and borough segmentation with n>=200 inspection thres
   - 14+: 60,650 critical (62.7%), 36,154 not critical (37.3%)
   - Critical violations are 17.9 percentage points more prevalent in 14+ inspections. Q3 answered at aggregate level.
 - Top critical codes by LiftRatio (CountAll >= 30): 05F 281.1; 04F 49.1; 05A 36.0; 05H 27.8; 06G 15.6; 05E 12.6; 05C 9.1; 03B 8.7; 03A 8.1; 04M 8.0. The 05x family (plumbing and sewage) dominates the top of the discrimination ranking. 05F appears in only 2 citations in the 1-13 band against 375 in 14+.
+- T3.4 complete. Cuisine and borough segmentation with `TotalInspections >= 200` threshold (D-16). 34 cuisines pass; 5 boroughs pass; 40 records with BORO = "0" excluded.
+- Cuisine 14+ rate ranges from 17.8% (Donuts) to 63.6% (Indian), a 45.8 pp spread. Borough 14+ rate ranges from 37.8% (Manhattan) to 44.9% (Staten Island), a 7.1 pp spread. Cuisine variation is roughly 6x the borough variation. Cuisine matters far more than location.
+- Cuisine critical share ranges from 46.3% (Hamburgers) to 60.8% (Thai), a 14.5 pp spread. Borough critical share ranges from 54.8% (Bronx) to 60.2% (Staten Island), a 5.4 pp spread.
+- Notable divergence: Coffee/Tea has a low 14+ rate (28.0%) but a middle critical share (54.0%). Donuts (17.8% / 50.0%) and Salads (22.5% / 50.5%) show the same pattern. Cuisines in this group have critical citations without accumulating to failure. Plausible explanation: critical citation mix concentrated in lower-point critical codes. Cannot confirm without condition-level point schedule (D-17). Worth noting in README.
+- Borough story is mixed. Staten Island has the highest 14+ rate and critical share but is a small sample (n=1,682). Bronx has the lowest critical share but second-highest 14+ rate. Manhattan has the lowest 14+ rate but middle critical share. No clean borough narrative, which supports focusing operator guidance on cuisine rather than location.
 
 ---
 
