@@ -4,7 +4,7 @@
 
 Phase: 2 complete, ready to begin Phase 3.
 
-NEXT_ACTION: T4.2. Frequency-versus-severity matrix to identify low-frequency high-severity codes (Q6).
+NEXT_ACTION: Begin Phase 5. T5.1 map findings to questions; T5.2 independently recompute three headline figures; T5.3 confirm sample-size thresholds; T5.4 write limitations.
 
 ---
 
@@ -104,6 +104,14 @@ NEXT_ACTION: T4.2. Frequency-versus-severity matrix to identify low-frequency hi
   - Top 50: 100%
 - The curve shows strong Pareto concentration. The top 10 codes account for 71% of the total, top 20 for 91%. This supports a focused operator checklist of roughly 15-20 codes rather than a comprehensive list. Q5 answered: risk association is highly concentrated.
 - Chart built as scatter (X = rank, Y = cumulative share) on Q5 Concentration sheet.
+
+### 2026-12-16
+
+- T4.2 complete. Frequency-versus-severity matrix on `T4.2_FrequencySeverity` (68 rows). Quadrant boundaries: CountAll >= 500 separates high-frequency from low-frequency; ScoreLift > 10 separates high-severity from low-severity. Initial threshold of ScoreLift > 20 was too high and produced an empty high-frequency/high-severity quadrant; lowered to 10.
+- Quadrant counts: High frequency, high severity = 14; Low frequency, high severity = 19; High frequency, low severity = 18; Low frequency, low severity = 17.
+- Top 10 codes by ScoreLift (highest association with failing inspections): 03E (43.0), 07A (39.5), 05A (39.5), 04F (37.8), 05F (36.7), 05H (28.6), 05C (27.7), 05E (27.4), 05B (19.6), 05D (19.0). All critical. The 05x family (plumbing, sewage, hand washing) dominates the top of the severity ranking.
+- Bottom codes by ScoreLift: 10F (-0.007), 04I (-1.14), 10I (-4.16), 22F (-7.47). 10F is the most common code (24,587 citations) and has essentially zero lift, confirming it is a background code that appears regardless of inspection outcome.
+- Scatter chart built on Q6 Frequency Severity sheet: two series (Critical in red, Not Critical in blue), legend, axis titles, log scale on X axis to spread the low-frequency cluster.
 
 ---
 
@@ -228,6 +236,12 @@ Q2_ViolationRanking is filtered to exclude hyphenated (NN-NN) codes and blank-co
 In the T6.1 operator checklist, critical codes with Count1to13 < 10 are presented as "smoking gun" codes rather than with a raw LiftRatio.
 
 **Reasoning:** LiftRatio for such codes is arithmetically valid but driven by tiny denominators. 05F appears in 2 citations in the 1-13 band and 375 in 14+, giving a LiftRatio of 281.1. Presenting the raw number gives false precision. The substantive signal, that the code is essentially absent from passing inspections, is what matters operationally. The checklist will present these codes as "appears almost exclusively in 14+ inspections" rather than a numeric lift ratio.
+
+### D-21
+
+Frequency-versus-severity quadrant boundary uses CountAll >= 500 for frequency and ScoreLift > 10 for severity.
+
+**Reasoning:** CountAll = 500 separates the 20 highest-frequency codes from the long tail (natural gap in the frequency distribution). ScoreLift > 10 identifies the 33 codes whose presence is associated with a 10-point or higher mean score difference. An earlier threshold of ScoreLift > 20 produced an empty high-frequency/high-severity quadrant, which contradicted the T3.2 ranking where the top codes have ScoreLift of 11-19. Lowering to 10 places the T3.2 leaders in the correct quadrant and produces a balanced 14/19/18/17 distribution.
 
 ---
 
