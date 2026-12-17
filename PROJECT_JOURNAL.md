@@ -113,6 +113,42 @@ NEXT_ACTION: Begin Phase 5. T5.1 map findings to questions; T5.2 independently r
 - Bottom codes by ScoreLift: 10F (-0.007), 04I (-1.14), 10I (-4.16), 22F (-7.47). 10F is the most common code (24,587 citations) and has essentially zero lift, confirming it is a background code that appears regardless of inspection outcome.
 - Scatter chart built on Q6 Frequency Severity sheet: two series (Critical in red, Not Critical in blue), legend, axis titles, log scale on X axis to spread the low-frequency cluster.
 
+### 2026-12-17
+
+- T5.1 complete. Findings mapped to questions:
+
+| Question | Finding | Source |
+|----------|---------|--------|
+| Q1 | 14+ rate on Cycle Initial = 39.7% (18,582 / 46,816). 59.3% score 1-13, 17.8% score 28+. | Q1 sheet, T2.3 |
+| Q2 | Top 10 codes by frequency x score lift: 08A, 02G, 02B, 04L, 06C, 04N, 05D, 04A, 04H, 06D. | Q2_ViolationRanking |
+| Q3 | Critical share: 62.7% in 14+ vs 44.8% in 0-13, a 17.9 pp difference. Top discriminating critical codes are 05x plumbing and sewage codes with LiftRatio 9 to 281. | T3.3_CriticalCodes |
+| Q4 | Cuisine 14+ rate spans 17.8% to 63.6% (45.8 pp); borough spans 37.8% to 44.9% (7.1 pp). Cuisine matters about 6x more than borough. | Q4 Segmentation |
+| Q5 | Top 10 codes account for 71% of total score association; top 20 for 91%. Strong concentration. | Q5 Concentration |
+| Q6 | 19 codes are low-frequency high-severity, dominated by 05x plumbing and sewage codes. 10F is the most common code and has essentially zero lift. | Q6 Frequency Severity |
+
+- T5.2 complete. Three independent recomputations:
+  - Total inspections: PivotTable count of CAMIS on the data model = 46,816. Matches T2.3.
+  - 08A citations: direct filter on Violations_CycleInitial = 14,182 rows. Q2_CodeStats reported 14,169. Difference of 13 is exact duplicate rows on CAMIS + INSPECTION DATE + INSPECTION TYPE + VIOLATION CODE. Verified by inspecting 13 duplicate groups (all RowCount = 2) and one detail group (CAMIS 50152084, 2026-02-09, 08A), where all columns are identical. Dedup in Q2_CodeStats was correct: it counts inspections citing the code once, which is the intended grain for frequency and MeanCiting.
+  - Critical share in 14+: filtered Violations_CycleInitial to ScoreBand 14-27 and 28+, grouped by CRITICAL FLAG. Critical 60,650; Not Critical 36,154; total 96,804; share 62.65%. Matches T3.3.
+
+- T5.3 complete. Sample-size thresholds confirmed. Cuisine: 34 of 79 cuisines meet n>=200, covering 93.2% of inspections. Borough: all 5 boroughs meet n>=200; 40 BORO="0" records excluded. T3.3 critical codes: all reported have CountAll >= 30; codes with Count1to13 < 10 are flagged as "smoking guns" per D-20 rather than shown with raw LiftRatio.
+
+- T5.4 complete. Limitations per finding:
+
+  Q1: Score reflects post-adjudication values where adjudication has occurred; original inspection scores may differ. The dataset removes closed restaurants, so 14+ rates reflect surviving establishments active as of the 2026-12-06 pull.
+
+  Q2: Score lift is associative, not causal. A code that appears in failing inspections often does so alongside other severe codes; the lift reflects co-occurrence, not the code's individual point contribution. The DOHMH point schedule assigns points per condition level (I-V), which is not recorded in the dataset (D-17). The ranking is a signal-strength measure, not a points-contribution measure.
+
+  Q3: Critical flag is a binary DOHMH designation. It does not capture the number of critical violations per inspection or the condition level at which each was cited. Code 09A appears in the data with both Critical and Not Critical flags (data inconsistency, noted in T3.3).
+
+  Q4: Cuisine description is self-reported and partly optional. 44 cuisines have fewer than 200 inspections and are excluded from the segmentation. Staten Island has a smaller sample (n=1,682); small-borough rates may be unstable. Borough and ZIP code disagree for some records. Cuisine and borough are not independent: certain cuisines concentrate in certain boroughs, and the segmentation does not control for this. Bivariate cuisine and borough comparisons are descriptive, not controlled.
+
+  Q5: Concentration depends on the ranking criterion. Using frequency x score lift (D-17), the top 10 codes account for 71%. If the criterion were raw frequency, concentration would be lower. The concentration finding is specific to the severity-weighted measure, not a general property of violations.
+
+  Q6: LiftRatio for codes with Count1to13 < 10 (for example 05F: 2 in 1-13, 375 in 14+) is arithmetically correct but driven by tiny denominators and is presented as "smoking gun" per D-20. These codes may not generalize to other datasets or time periods. The quadrant boundaries (CountAll >= 500, ScoreLift > 10) are analyst choices, not DOHMH-defined categories.
+
+  Cross-cutting: Findings reflect the 2026-12-06 snapshot (D-07). The dataset updates daily and rolls a three-year window; exact counts and rankings will shift on refresh. The pipeline is reproducible against a new pull, but the reported figures are tied to the snapshot.
+
 ---
 
 ## Decisions and reasoning
