@@ -4,7 +4,7 @@
 
 Phase: 2 complete, ready to begin Phase 3.
 
-NEXT_ACTION: Begin Phase 5. T5.1 map findings to questions; T5.2 independently recompute three headline figures; T5.3 confirm sample-size thresholds; T5.4 write limitations.
+NEXT_ACTION: Begin Phase 7. T7.1 write README.md; T7.2 completion review against Section 14 checklist; T7.3 interview-readiness check.
 
 ---
 
@@ -148,6 +148,15 @@ NEXT_ACTION: Begin Phase 5. T5.1 map findings to questions; T5.2 independently r
   Q6: LiftRatio for codes with Count1to13 < 10 (for example 05F: 2 in 1-13, 375 in 14+) is arithmetically correct but driven by tiny denominators and is presented as "smoking gun" per D-20. These codes may not generalize to other datasets or time periods. The quadrant boundaries (CountAll >= 500, ScoreLift > 10) are analyst choices, not DOHMH-defined categories.
 
   Cross-cutting: Findings reflect the 2026-12-06 snapshot (D-07). The dataset updates daily and rolls a three-year window; exact counts and rankings will shift on refresh. The pipeline is reproducible against a new pull, but the reported figures are tied to the snapshot.
+
+### 2026-12-17 (Phase 6)
+
+- T6.1 complete. Operator Checklist sheet built with two loaded tables and four narrative blocks.
+  - Priority codes: top 15 by RankingScore (from Q2_ViolationRanking via T4.2_FrequencySeverity). Ranked 1-15: 08A, 02G, 02B, 04L, 06C, 04N, 05D, 04A, 04H, 06D, 04M, 10B, 10G, 04K, 08C. Descriptions joined via VLOOKUP from T6 Lookup.
+  - Smoking-gun codes: 5 critical codes with Count1to13 < 10 and CountAll >= 30. Codes: 05A, 04F, 05F, 05E, 06G. Descriptions joined.
+  - Cuisine risk tier from T3.4: 8 cuisines above 50% 14+ rate, 8 below 35%, remaining moderate. Borough range 37.8% to 44.9%.
+- T6.2 complete. Concentration summary block added below chart on Q5 Concentration sheet: top 10 = 71%, top 20 = 91%, top 30 = 97%, top 50 = 100%.
+- T6.3 complete. Method and Notes sheet built with eight sections: project overview, data source, filter logic, definitions, key decisions (D-06, D-07, D-13, D-17, D-18, D-20, D-21), QA verification, limitations, and refresh instructions. Workbook is now self-documenting.
 
 ---
 

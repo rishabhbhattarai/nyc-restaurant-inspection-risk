@@ -32,7 +32,7 @@ Secondary: operations or policy analyst (restaurant group, DOHMH-adjacent, or pu
 
 - O4. Determine whether the violation mix differs meaningfully by cuisine type and borough, and identify where segmentation is supported by sufficient sample size.
 
-- O5. Test whether violation risk is concentrated (a small number of codes accounting for a large share of points) and whether frequency and severity diverge, meaning some rare codes carry disproportionate weight.
+- O5. Test whether violation risk is concentrated (a small number of codes accounting for a large share of the total score association) and whether frequency and severity diverge, meaning some less common codes carry disproportionate score association.
 
 - O6. Translate O1-O5 into an operator-facing decision-support checklist and a risk-concentration summary.
 
@@ -44,7 +44,7 @@ Tier 1 (operator-facing):
 
 - Q1. On Cycle Initial Inspections, what share of inspections score 0-13, 14-27, or 28+?
 
-- Q2. Which violation codes appear most often in inspections scoring 14 or higher, and how many points does each typically contribute? Codes 15 to 22 carry zero points by DOHMH policy and are reported separately rather than ranked alongside scored codes. The ranking criterion is chosen in Phase 3 from three candidates: total frequency of the code; frequency multiplied by average point contribution; or the share of 14+ inspections in which the code appears. The choice is stated in the journal before the ranking is produced.
+- Q2. Which violation codes appear most often in inspections scoring 14 or higher, and how strongly is each associated with higher scores? Administrative NN-NN codes are reported separately.
 
 - Q3. Which critical violation codes are disproportionately present in inspections scoring 14+ compared to those scoring 0-13?
 
@@ -52,7 +52,7 @@ Tier 1 (operator-facing):
 
 Tier 2 (risk-concentration overlay):
 
-- Q5. What share of total points on initial inspections is accounted for by the top-N codes? Is risk concentrated?
+Q5. What share of total score association is accounted for by the top-N violation codes? Is the association concentrated?
 
 - Q6. Are there codes that are rare but strongly associated with high scores or closures, meaning frequency alone underrepresents their severity?
 
@@ -75,7 +75,7 @@ Tier 2 (risk-concentration overlay):
 - Causal claims linking a violation to a score outcome.
 - Naming or ranking individual establishments.
 - Re-inspection, compliance, smoke-free-air, trans-fat and pre-permit inspections.
-- Violation codes 15 to 22 in the point-contribution ranking. These are analysed as a separate administrative category.
+- Administrative codes in the NN-NN format in the score-lift ranking. These are analysed as a separate administrative category. The exact boundary of the category is identified empirically from the data rather than assumed from DOHMH's documented "codes 15 to 22" shorthand.
 
 ---
 
@@ -149,7 +149,7 @@ Deliverable 1, decision-support workbook (Excel):
 
 - Reproducible Power Query pipeline with the full DOHMH gradable-inspection criteria visible as steps.
 - Score distribution summary (Q1).
-- Ranked violation analysis for inspections scoring 14 or higher (Q2), with codes 15 to 22 reported separately.
+- Ranked violation analysis for inspections scoring 14 or higher (Q2), using frequency x mean score lift as the ranking criterion, with administrative NN-NN codes reported separately.
 - Critical-flag comparison, 0-13 vs 14+ (Q3).
 - Cuisine and borough segmentation with small-sample segments flagged (Q4).
 - Concentration and frequency-versus-severity views (Q5, Q6).
@@ -191,14 +191,14 @@ The workbook is a validated descriptive analysis and a proposed decision-support
 **Phase 3, Tier 1 analysis**
 
 - T3.1 Score distribution and band shares (0-13, 14-27, 28+) for Q1.
-- T3.2 Violation frequency and average point contribution in 14+ inspections, with the ranking criterion stated explicitly and codes 15 to 22 excluded (Q2).
+- T3.2 Violation frequency, mean score lift, and frequency x score lift in 14+ inspections. Administrative NN-NN codes excluded from the ranking and reported separately. Lift ratio (relative frequency in 14+ versus 1-13) reported as a secondary discriminator (Q2).
 - T3.3 Critical-flag comparison, 0-13 vs 14+ (Q3).
 - T3.4 Cuisine and borough segmentation with a minimum sample-size threshold and small segments flagged (Q4). The threshold is set at the start of this task and documented in the journal before segmentation output is reported.
 
 **Phase 4, Tier 2 analysis**
 
-- T4.1 Concentration curve: cumulative share of points by ranked code (Q5).
-- T4.2 Frequency-versus-severity matrix: frequency on one axis, mean point contribution or share of extreme scores on the other, to identify high-severity low-frequency codes (Q6).
+- T4.1 Concentration curve: cumulative share of total score association (frequency x score lift) by ranked code (Q5).
+- T4.2 Frequency-versus-severity matrix: frequency on one axis, mean score lift or share of 28+ inspections on the other, to identify low-frequency high-association codes (Q6).
 
 **Phase 5, Evaluation**
 
@@ -212,7 +212,6 @@ The workbook is a validated descriptive analysis and a proposed decision-support
 - T6.1 Build the operator checklist from T3.2 to T3.4 and T4.2.
 - T6.2 Build the risk-concentration summary from T4.1 and T4.2.
 - T6.3 Format and finalise the workbook. Add a method-and-notes sheet so the analysis is self-documenting.
-- T6.4 Conditional: if the Tier 2 views are visually strong, build a small Tableau Public dashboard presenting the concentration curve and frequency-versus-severity matrix. Decision made at end of Phase 4. Reads from the prepared Excel output table. Not a dependency; the workbook stands alone.
 
 **Phase 7, Documentation and portfolio review**
 
@@ -270,6 +269,7 @@ The workbook is a validated descriptive analysis and a proposed decision-support
 
 - R6. Using GRADE as the outcome variable on initial inspections would misrepresent the data, because B and C grades are assigned at re-inspection.
 
+- R7. Score lift is an associative measure, not a causal contribution. A code may appear in high-scoring inspections because it co-occurs with other severe codes, not because it itself drives points. Mitigated by stating the limitation explicitly in the README and by reporting lift ratio as a discriminator alongside frequency x lift.
 ---
 
 ## 14. Completion checklist
@@ -287,7 +287,7 @@ The project is complete when all of the following are true. Each item maps to th
 
 **Analysis**
 - [ ] The violation ranking criterion is stated explicitly and applied consistently. (S2)
-- [ ] Codes 15 to 22 are handled as a separate administrative category. (S2)
+- [ ] Administrative NN-NN codes are handled as a separate category and excluded from the ranking. (S2)
 - [ ] Every reported segment meets the minimum sample-size threshold or is explicitly flagged. (S3)
 - [ ] Tier 2 produces a genuine concentration or frequency-versus-severity view, not an unrelated chart. (S4)
 
@@ -311,5 +311,6 @@ The project is complete when all of the following are true. Each item maps to th
 - Initial plan drafted.
 - Revised after plan review. Added data dictionary and committed snapshot references to Section 6. Clarified Business Understanding outputs in Section 7. Added ranking-criterion candidates to Q2 and a sample-size threshold note to T3.4. Added S7 and Section 14 completion checklist. Section numbering shifted.
 - T2.3 deduplication key clarified to include INSPECTION TYPE, following the T1.3 grain check. The prior wording was not wrong within the filtered data, but was semantically incomplete.
+- Q2, Q5, O5, T3.2, T4.1, T4.2, Section 5, Section 9 and Section 14 revised to use score association (frequency x mean score lift) rather than point contribution. Reason: the DOHMH point schedule (NYC Health Code Chapter 23, Appendix 23-A) assigns points per condition level (I-V), which is not recorded in the dataset. Administrative code boundary revised from the imprecise "codes 15 to 22" to NN-NN format, determined empirically in T3.2. New risk R7 added.
 
 ---
