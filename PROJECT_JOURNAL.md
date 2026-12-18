@@ -2,9 +2,9 @@
 
 ## STATUS
 
-Phase: 6 complete, ready to begin Phase 7.
+Phase: 7 complete. Project closed.
 
-NEXT_ACTION: Begin Phase 7. T7.1 write README.md; T7.2 completion review against Section 14 checklist; T7.3 interview-readiness check.
+NEXT_ACTION: none.
 
 ---
 
@@ -157,6 +157,13 @@ NEXT_ACTION: Begin Phase 7. T7.1 write README.md; T7.2 completion review against
   - Cuisine risk tier from T3.4: 8 cuisines above 50% 14+ rate, 8 below 35%, remaining moderate. Borough range 37.8% to 44.9%.
 - T6.2 complete. Concentration summary block added below chart on Q5 Concentration sheet: top 10 = 71%, top 20 = 91%, top 30 = 97%, top 50 = 100%.
 - T6.3 complete. Method and Notes sheet built with eight sections: project overview, data source, filter logic, definitions, key decisions (D-06, D-07, D-13, D-17, D-18, D-20, D-21), QA verification, limitations, and refresh instructions. Workbook is now self-documenting.
+
+### 2026-12-18
+
+- T7.1 complete. README.md written and committed. Covers business context, the six questions, data and scope, approach, findings for Q1-Q6, operator checklist, validation, limitations, and reflection. Numbers cross-checked against journal outputs.
+- T7.2 complete. Section 14 completion checklist ticked in PROJECT_PLAN.md. All fifteen items confirmed satisfied against the deliverable.
+- T7.3 complete. Interview-readiness self-test run against the eight standard questions (why score bands not grades, what ScoreLift is and why it is not causal, why not point contribution, where 39.7% comes from, why 08A ranks first but 05F is the smoking gun, why cuisine matters more than borough, what the 13-row T5.2 discrepancy means, what Python would improve). All answered without reference to the workbook.
+- Project closed.
 
 ---
 
