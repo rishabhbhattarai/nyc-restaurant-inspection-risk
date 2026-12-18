@@ -33,7 +33,7 @@ Raw snapshot: 294,754 rows, 27 columns. Nine columns beyond the documented 18 ar
 Scope decisions worth knowing:
 
 - Cycle Inspection / Initial Inspection records only. Pre-permit operational inspections are also gradable by DOHMH's definition, but they happen before the regular inspection cycle and reflect a different point in the restaurant's lifecycle.
-- Full DOHMH gradable-inspection filter applied. Inspection type in the four documented values, action in the three documented values, and inspection date on or after 2010-07-27.
+- Full DOHMH gradable-inspection filter applied. Inspection type in the four documented values, action in the three documented values, and inspection date on or after 2010-07-27 (the letter grading program start date)..
 - Outcome variable is SCORE band (0-13, 14-27, 28+), not the GRADE field. This is not a preference, it is a data fact. On initial inspections, DOHMH only issues an A when the score is 13 or below. B and C are assigned at re-inspection. Using GRADE as the outcome would misrepresent the data. Checked against the snapshot: 97.0% of 1-13 scores carry a grade A, and 97.6% of 14+ scores carry a blank grade.
 
 After filtering and deduplicating on CAMIS + INSPECTION DATE + INSPECTION TYPE:
@@ -67,13 +67,13 @@ ScoreLift is an association, not a causal contribution. The limitation is restat
 
 ### Q1: 39.7% of Cycle Initial Inspections score 14 or higher
 
-| Score band | Inspections | Share |
-|---|---:|---:|
-| 0 (clean pass) | 372 | 0.8% |
-| 1-13 (A range) | 27,862 | 59.5% |
+| Score band            | Inspections | Share |
+|-----------------------|---:|---:|
+| 0 (zero points)  | 372 | 0.8% |
+| 1-13 (A range)        | 27,862 | 59.5% |
 | 14-27 (re-inspection) | 10,249 | 21.9% |
-| 28+ (severe) | 8,333 | 17.8% |
-| **Total** | **46,816** | **100%** |
+| 28+ (severe)          | 8,333 | 17.8% |
+| **Total**             | **46,816** | **100%** |
 
 The 14-point cliff is real. Nearly 4 in 10 first visits cross it. And 17.8% score 28 or higher, which is worse than the middle band.
 
@@ -147,7 +147,7 @@ Borough differences exist but do not follow a clean story. Staten Island has the
 | 30 | 97% |
 | 50 | 100% |
 
-The curve flattens around rank 20. That is why the checklist covers 15 codes rather than trying to be exhaustive. The remaining 50+ codes contribute 9% combined.
+The curve flattens around rank 20. That is why the checklist covers 15 codes rather than trying to be exhaustive. The remaining 48 codes contribute 9% combined.
 
 ### Q6: A fourth quadrant in the frequency-severity matrix
 

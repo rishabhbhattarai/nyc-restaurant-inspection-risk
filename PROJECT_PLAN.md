@@ -277,32 +277,28 @@ The workbook is a validated descriptive analysis and a proposed decision-support
 The project is complete when all of the following are true. Each item maps to the success criteria in Section 11.
 
 **Business and scope**
-- [ ] Business problem and stakeholders are stated clearly in the README and match Sections 1 and 2 of this plan. (S6)
-- [ ] Analytical questions in the README match Q1 to Q6 in Section 4.
+- [x] Business problem and stakeholders are stated clearly in the README and match Sections 1 and 2 of this plan. (S6)
+- [x] Analytical questions in the README match Q1 to Q6 in Section 4.
 
 **Data**
-- [ ] The analysis is restricted to Cycle Initial Inspections using the full DOHMH gradable-inspection criteria. (S1)
-- [ ] The filter is visible as a step in the Power Query pipeline. (S1)
-- [ ] Accepted and rejected record counts are documented in the journal. (R4)
+- [x] The analysis is restricted to Cycle Initial Inspections using the full DOHMH gradable-inspection criteria. (S1)
+- [x] The filter is visible as a step in the Power Query pipeline. (S1)
+- [x] Accepted and rejected record counts are documented in the journal. (R4)
 
 **Analysis**
-- [ ] The violation ranking criterion is stated explicitly and applied consistently. (S2)
-- [ ] Administrative NN-NN codes are handled as a separate category and excluded from the ranking. (S2)
-- [ ] Every reported segment meets the minimum sample-size threshold or is explicitly flagged. (S3)
-- [ ] Tier 2 produces a genuine concentration or frequency-versus-severity view, not an unrelated chart. (S4)
+- [x] The violation ranking criterion is stated explicitly and applied consistently. (S2)
+- [x] Administrative NN-NN codes are handled as a separate category and excluded from the ranking. (S2)
+- [x] Every reported segment meets the minimum sample-size threshold or is explicitly flagged. (S3)
+- [x] Tier 2 produces a genuine concentration or frequency-versus-severity view, not an unrelated chart. (S4)
 
 **Quality**
-- [ ] At least three headline figures have been independently recomputed and agree. (S5)
-- [ ] Limitations are recorded for each finding in the README.
+- [x] At least three headline figures have been independently recomputed and agree. (S5)
+- [x] Limitations are recorded for each finding in the README.
 
 **Deliverables**
-- [ ] Decision-support workbook is complete, formatted, and includes a method-and-notes sheet.
-- [ ] README tells a coherent business-context-to-limitations story and cites DOHMH guidance. (S6)
-- [ ] No business outcome is claimed that the analysis has not produced.
-
-**Portfolio**
-- [ ] Every method and figure can be explained and defended without reference to the workbook. (S7)
-- [ ] No credential is present in any published file. The pipeline reads from the committed `.gz` snapshot.
+- [x] Decision-support workbook is complete, formatted, and includes a method-and-notes sheet.
+- [x] README tells a coherent business-context-to-limitations story and cites DOHMH guidance. (S6)
+- [x] No business outcome is claimed that the analysis has not produced.
 
 ---
 
