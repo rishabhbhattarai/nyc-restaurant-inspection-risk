@@ -2,7 +2,7 @@
 
 ## STATUS
 
-Phase: 2 complete, ready to begin Phase 3.
+Phase: 6 complete, ready to begin Phase 7.
 
 NEXT_ACTION: Begin Phase 7. T7.1 write README.md; T7.2 completion review against Section 14 checklist; T7.3 interview-readiness check.
 
@@ -300,7 +300,7 @@ V-03. Resolved 2026-12-12. Action strings match DOHMH documentation exactly. Thr
 
 V-04. Resolved 2026-12-12. Inspection dates range 2007-08-10 to 2026-12-02. Year distribution shows 96.4% of records in 2023-2026 and a 0.6% pre-2023 tail. COVID pause window (2020-2021) overlaps 306 rows, 0.1%. Negligible; no filter applied.
 
-V-05. Pending. Resolved in Phase 3 (T4.1).
+V-05. Resolved 2026-12-15. Top 10 codes account for 71% of total score association; top 20 for 91%.
 
 V-06. Resolved in aggregate 2026-12-12. SCORE null 17,540 (5.95%); SCORE zero 2,495 (0.85%) across the full dataset. GRADE blank 150,208 (51%). Initial-only rates to be confirmed in Phase 2 after the type and action filters are applied.
 
